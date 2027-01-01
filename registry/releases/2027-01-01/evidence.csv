@@ -1,0 +1,3 @@
+id,kind,outcome,pmid,locator,stage,control_pct,comparison_pct,hr,p
+CL82-029,trial-comparison,inconclusive,26527776,abstract-1,II,79.5,78.4,1.00,0.980
+CL82-029,trial-comparison,positive,26527776,abstract-1,III,59.0,67.1,0.80,0.016
