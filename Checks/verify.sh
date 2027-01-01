@@ -19,15 +19,18 @@ for mode in normal strict; do
     lake env lean -DwarningAsError=true Checks/StratifiedAudit.lean | tee -a axioms.log
     mkdir -p .lake/build/lib/lean/Checks
     lake env lean -DwarningAsError=true --root=. -o .lake/build/lib/lean/Checks/ReferenceCorrectionAudit.olean Checks/ReferenceCorrectionAudit.lean | tee -a axioms.log
+    lake env lean -DwarningAsError=true --root=. -o .lake/build/lib/lean/Checks/JointLabelLedgerAudit.olean Checks/JointLabelLedgerAudit.lean | tee -a axioms.log
     python3 Checks/axioms.py axioms.log
     if [[ "$mode" == strict ]]; then
       lake env leanchecker --fresh CancerLib
       lake env leanchecker --fresh CancerLib.ReferenceCorrection
       lake env leanchecker --fresh Checks.ReferenceCorrectionAudit
+      lake env leanchecker --fresh CancerLib.JointLabelLedger
+      lake env leanchecker --fresh Checks.JointLabelLedgerAudit
     fi
   )
 done
 diff -u "$work/normal/axioms.log" "$work/strict/axioms.log"
-{ python3 Checks/paired.py; python3 Checks/stratified.py; python3 Checks/reference_correction.py; } | tee "$work/python"
-{ python3 -O Checks/paired.py; python3 -O Checks/stratified.py; python3 -O Checks/reference_correction.py; } | tee "$work/optimized"
+{ python3 Checks/paired.py; python3 Checks/stratified.py; python3 Checks/reference_correction.py; python3 Checks/joint_label_ledger.py; } | tee "$work/python"
+{ python3 -O Checks/paired.py; python3 -O Checks/stratified.py; python3 -O Checks/reference_correction.py; python3 -O Checks/joint_label_ledger.py; } | tee "$work/optimized"
 diff -u "$work/python" "$work/optimized"
