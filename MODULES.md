@@ -47,3 +47,11 @@ passed. The build and warning-fatal rebuild reported the same allowed
 axioms for all 15 library theorems. Both Python modes checked 216
 two-stratum margins and 13,797 allocations in addition to the paired
 tests. The seven new statements are about arithmetic, not measured effects.
+
+## CancerLib.FixedK • PROPOSED
+
+Native Svyable extension of CancerLib.Stratified at
+45039408a3409952f0d70ce14946ebf3bd5e01c5 for the H001 sensitivity
+analysis. Extends two-row attainment to every feasible fixed k ≥ 2
+with positive comparison margins. See docs/fixed-k.md. Init only.
+No new external dependency or adopted client is claimed.

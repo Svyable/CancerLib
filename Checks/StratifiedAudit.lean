@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: 0BSD
-import CancerLib.Stratified
+import CancerLib.FixedK
 open CancerLib.Stratified
 
 #print axioms CancerLib.Stratified.mass
@@ -24,3 +24,12 @@ example : Table 1 1 1 1 0 1 0 ∧ ¬ (1 ≤ (1+0-1)*1) :=
   ⟨.single ⟨by decide, by decide, by decide, rfl, rfl⟩, by decide⟩
 
 #print axioms CancerLib.Stratified.pure_floor
+#print axioms CancerLib.Stratified.exchange
+#print axioms CancerLib.Stratified.fixed_min
+#print axioms CancerLib.Stratified.fixed_max
+example : Table 1 1 2 1 1 1 1 ∧ 1 < 2*1 :=
+  ⟨.single ⟨by decide, by decide, by decide, rfl, rfl⟩, by decide⟩
+example : ¬ Table 1 3 3 1 1 1 2 := by
+  intro t
+  have := support t
+  omega
