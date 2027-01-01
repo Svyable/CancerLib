@@ -31,3 +31,10 @@ It was replaced by Nat.le_trans before publication.
 
 This receipt covers the mathematics only. Biological conclusions, causal
 adjustments and external adoption require separate evidence.
+
+## CancerLib.Stratified
+
+PROPOSED until exact-head verification. [Specification](docs/stratified.md).
+Svyable program, AI-assisted native extension, 2027-01-01. Init only,
+same Lean and estate pins. Client H001 asks what an unreported stratifier
+can change when one group has zero hits. Seven public theorem audits.
