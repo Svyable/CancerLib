@@ -64,3 +64,9 @@ fixed-count margin checks). FixedK.lean SHA-256
 b8077326e65cb2274fea25da597a9d0f91bfb7a34e619708905c312234d78ca3.
 exchange has no axioms. fixed_min and fixed_max use propext and Quot.sound.
 The separate local client removal run is inconclusive. No L4 credit.
+
+## CancerLib.ReferenceCorrection
+
+INDEPENDENTLY REPRODUCED on the exact reference-correction source at df06bdf6bb2c09b1a0872533e91439a90ff36b7a.
+Exact joint corrected counts under a shared hypothetical reference-label flip budget; index labels fixed. All fixtures synthetic. No biological accuracy, efficacy, priority or adopted client claimed. Native Feasible and sharp are reused. The minimum number of flips, attained marginal endpoints, zero budget, and fixed-total cost are proved.
+[Exact push](https://github.com/Svyable/CancerLib/actions/runs/53111641619) and [PR replay](https://github.com/Svyable/CancerLib/actions/runs/53112329264) passed two builds, twenty new named standard-only audits, fresh kernel replay, and matching exact Python controls. The FixedK registry entries are preserved in this integration; consult current exact-head CI for the merged suite.
