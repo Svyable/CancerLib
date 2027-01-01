@@ -70,3 +70,8 @@ The separate local client removal run is inconclusive. No L4 credit.
 INDEPENDENTLY REPRODUCED on the exact reference-correction source at df06bdf6bb2c09b1a0872533e91439a90ff36b7a.
 Exact joint corrected counts under a shared hypothetical reference-label flip budget; index labels fixed. All fixtures synthetic. No biological accuracy, efficacy, priority or adopted client claimed. Native Feasible and sharp are reused. The minimum number of flips, attained marginal endpoints, zero budget, and fixed-total cost are proved.
 [Exact push](https://github.com/Svyable/CancerLib/actions/runs/53111641619) and [PR replay](https://github.com/Svyable/CancerLib/actions/runs/53112329264) passed two builds, twenty new named standard-only audits, fresh kernel replay, and matching exact Python controls. The FixedK registry entries are preserved in this integration; consult current exact-head CI for the merged suite.
+
+## CancerLib.JointLabelLedger
+
+INDEPENDENTLY REPRODUCED on the source at `8d9d23cfd434f68973339b0447070cae1b0fb41a`.
+Exact signed integer conservation ledger over the four cyclic paired cells, with both label columns hypothetically mutable. For equal total counts the four-point median characterizes minimum absolute flow and the full interval of minimizing shifts. All tests synthetic; no record-level matching or scheduling theorem, biological accuracy, efficacy, priority or downstream adoption claimed. [Exact push replay](https://github.com/Svyable/CancerLib/actions/runs/53113264117) passed two clean builds, 31 new named standard-only audits, fresh native kernel replay and identical Python controls. Current integration preserves all earlier modules and audits; consult exact-head native CI.
