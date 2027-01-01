@@ -198,7 +198,7 @@ private theorem pos_parts (x : Int) :
     0 ≤ pos x ∧ 0 ≤ pos (-x) ∧ pos x-pos (-x)=x ∧
       pos x+pos (-x)=absZ x ∧ (pos x=0 ∨ pos (-x)=0) := by
   unfold pos absZ
-  split <;> split <;> split <;> omega
+  split <;> split <;> omega
 
 def supplyEven (v : Quad) : Pair := ⟨pos v.a,pos v.c⟩
 def supplyOdd (v : Quad) : Pair := ⟨pos v.b,pos v.d⟩
@@ -222,7 +222,8 @@ theorem direct_ok (old new : Counts) (ht : old.total = new.total) :
   have hc := pos_parts v.c
   have hd := pos_parts v.d
   have hz : v.a+v.b+v.c+v.d = 0 := by
-    unfold v delta
+    change (↑old.c00 : Int) - ↑new.c00 + (↑old.c01 - ↑new.c01) +
+      (↑old.c11 - ↑new.c11) + (↑old.c10 - ↑new.c10) = 0
     unfold Counts.total at ht
     omega
   change (construct (supplyEven v) (supplyOdd v) (demandEven v) (demandOdd v)).ok
@@ -282,7 +283,8 @@ theorem direct_costs (old new : Counts) (ht : old.total = new.total) :
   have hc := pos_parts v.c
   have hd := pos_parts v.d
   have hz : v.a+v.b+v.c+v.d = 0 := by
-    unfold v delta
+    change (↑old.c00 : Int) - ↑new.c00 + (↑old.c01 - ↑new.c01) +
+      (↑old.c11 - ↑new.c11) + (↑old.c10 - ↑new.c10) = 0
     unfold Counts.total at ht
     omega
   rw [minimum_eq_parity old new ht]
@@ -302,7 +304,7 @@ private theorem edge_bounds (v outgoing incoming : Int) (ho : 0 ≤ outgoing)
     (hi : 0 ≤ incoming) (he : v = outgoing-incoming) :
     pos v ≤ outgoing ∧ absZ v ≤ outgoing+incoming := by
   unfold pos absZ
-  split <;> split <;> omega
+  split <;> omega
 
 /-- Arbitrary aggregate couplings, including those that unnecessarily
 change balanced cells, cannot improve either cost. Diagonal mass is retained,
@@ -325,19 +327,19 @@ theorem full_lower (old new : Counts) (ht : old.total = new.total)
     at re1 re2 ro1 ro2 ce1 ce2 co1 co2
   have ha : v.a = (p.eo.aa+p.eo.ab+p.ee.ab) -
       (p.oe.aa+p.oe.ba+p.ee.ba) := by
-    unfold v delta
+    change (↑old.c00 : Int) - ↑new.c00 = _
     omega
   have hc : v.c = (p.eo.ba+p.eo.bb+p.ee.ba) -
       (p.oe.ab+p.oe.bb+p.ee.ab) := by
-    unfold v delta
+    change (↑old.c11 : Int) - ↑new.c11 = _
     omega
   have hb : v.b = (p.oe.aa+p.oe.ab+p.oo.ab) -
       (p.eo.aa+p.eo.ba+p.oo.ba) := by
-    unfold v delta
+    change (↑old.c01 : Int) - ↑new.c01 = _
     omega
   have hd : v.d = (p.oe.ba+p.oe.bb+p.oo.ba) -
       (p.eo.ab+p.eo.bb+p.oo.ab) := by
-    unfold v delta
+    change (↑old.c10 : Int) - ↑new.c10 = _
     omega
   have ea := edge_bounds _ _ _ (by omega) (by omega) ha
   have eb := edge_bounds _ _ _ (by omega) (by omega) hb
@@ -355,11 +357,11 @@ theorem full_lower (old new : Counts) (ht : old.total = new.total)
 def fullDirect (old new : Counts) : Transport :=
   let v := delta old new
   let p := direct old new
-  {p with
-    ee := {p.ee with aa := p.ee.aa+(old.c00 : Int)-pos v.a,
-      bb := p.ee.bb+(old.c11 : Int)-pos v.c}
-    oo := {p.oo with aa := p.oo.aa+(old.c01 : Int)-pos v.b,
-      bb := p.oo.bb+(old.c10 : Int)-pos v.d}}
+  ⟨p.eo,p.oe,
+    ⟨p.ee.aa+(old.c00 : Int)-pos v.a,p.ee.ab,p.ee.ba,
+      p.ee.bb+(old.c11 : Int)-pos v.c⟩,
+    ⟨p.oo.aa+(old.c01 : Int)-pos v.b,p.oo.ab,p.oo.ba,
+      p.oo.bb+(old.c10 : Int)-pos v.d⟩⟩
 
 theorem fullDirect_ok (old new : Counts) (ht : old.total = new.total) :
     (fullDirect old new).ok (oldEven old) (oldOdd old) (oldEven new) (oldOdd new) := by
@@ -388,10 +390,10 @@ theorem fullDirect_ok (old new : Counts) (ht : old.total = new.total) :
   have vc : v.c=(old.c11 : Int)-new.c11 := rfl
   have vd : v.d=(old.c10 : Int)-new.c10 := rfl
   change (Transport.mk p.eo p.oe
-    {p.ee with aa := p.ee.aa+(old.c00 : Int)-pos v.a,
-      bb := p.ee.bb+(old.c11 : Int)-pos v.c}
-    {p.oo with aa := p.oo.aa+(old.c01 : Int)-pos v.b,
-      bb := p.oo.bb+(old.c10 : Int)-pos v.d}).ok
+    ⟨p.ee.aa+(old.c00 : Int)-pos v.a,p.ee.ab,p.ee.ba,
+      p.ee.bb+(old.c11 : Int)-pos v.c⟩
+    ⟨p.oo.aa+(old.c01 : Int)-pos v.b,p.oo.ab,p.oo.ba,
+      p.oo.bb+(old.c10 : Int)-pos v.d⟩).ok
     (oldEven old) (oldOdd old) (oldEven new) (oldOdd new)
   simp only [Transport.ok,Block.nonneg,Pair.add,Block.rows,Block.cols,oldEven,oldOdd,
     Pair.mk.injEq]
