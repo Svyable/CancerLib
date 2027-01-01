@@ -78,7 +78,15 @@ Exact signed integer conservation ledger over the four cyclic paired cells, with
 
 ## CancerLib.JointLabelSchedule
 
-Research candidate: constructive realization of the preceding exact signed ledger by safe aggregate integer-count transfers. All intermediate counts are nonnegative; every single-edge move has a unit-count refinement, and the exact median cost is attainable. No indexed-record bijection, patient-level evidence, observed diagnostic changes, biological claims, efficacy or priority claim. All controls synthetic. Native source candidate at `65b90fcae4e0f2812a48918172b2206e3243b493`; consult exact-head native CI for the certification verdict. AI-assisted extension, 2027-01-01.
+INDEPENDENTLY REPRODUCED, [merged-main exact replay](https://github.com/Svyable/CancerLib/actions/runs/53124555928). Constructive realization of the preceding exact signed ledger by safe aggregate integer-count transfers. All intermediate counts are nonnegative; every single-edge move has a unit-count refinement, and the exact median cost is attainable. No indexed-record bijection, patient-level evidence, observed diagnostic changes, biological claims, efficacy or priority claim. All controls synthetic. Native source candidate at `65b90fcae4e0f2812a48918172b2206e3243b493`; see the merged-main receipt above. AI-assisted extension, 2027-01-01.
+
+## CancerLib.JointLabelParity
+
+INDEPENDENTLY REPRODUCED, [merged-main exact replay](https://github.com/Svyable/CancerLib/actions/runs/53129200134): the exact min bit-edit count is the larger opposite-cell absolute change sum, giving a direct O(1) arithmetic equivalent of the signed cycle median schedule. All cases synthetic, no individual matching, biological accuracy, empirical claim or priority claim. 117 distinct permitted named targets, including 15 new, and two clean builds, fresh replays and 819,423 new exact circulation checks passed. AI-assisted, 2027-01-01.
+
+## CancerLib.JointLabelDirectTransport
+
+Research candidate, not yet certified: explicit two-by-two block coupling, maximal cross-parity matching followed by residual same-parity matching, then retained diagonal counts. A single full nonnegative aggregate transport attains both least changed-record count and least bit-edit cost. All data synthetic; no patient identification, empirical or priority claim. Exact candidate CI and independent replay required.
 
 ## Mathlib tier — founding seed modules (`mathlib/`)
 
@@ -172,3 +180,4 @@ the planned module (Cantelli-type one-sided bounds with attaining
 laws; design-matrix allocation) and names the running lanes it will
 consume (the MathEconLib-ecosystem Cantelli formalization; Dot's
 axis-design spine). PROPOSED in the program's label taxonomy.
+
