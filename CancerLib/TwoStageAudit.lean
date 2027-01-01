@@ -168,7 +168,9 @@ def strictReading (d : Design) : Design :=
 theorem strict_rule (d : Design) (x y : Nat) :
     Rejects (strictReading d) x y ↔
       d.futile < x ∧ (d.early < x ∨ (x ≤ d.early ∧ d.final < x+y)) := by
-  unfold Rejects strictReading
+  change (d.futile < x ∧ (d.early + 1 ≤ x ∨
+    (x < d.early + 1 ∧ d.final + 1 ≤ x + y))) ↔
+    d.futile < x ∧ (d.early < x ∨ (x ≤ d.early ∧ d.final < x + y))
   omega
 
 theorem strict_subset (d : Design) (x y : Nat) :
