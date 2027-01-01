@@ -47,3 +47,13 @@ passed. The build and warning-fatal rebuild reported the same allowed
 axioms for all 15 library theorems. Both Python modes checked 216
 two-stratum margins and 13,797 allocations in addition to the paired
 tests. The seven new statements are about arithmetic, not measured effects.
+
+## CancerLib.JointLabelLedger
+
+Candidate exact signed integer conservation ledger over the four cyclic paired
+cells, with both label columns hypothetically mutable. The four-point median
+characterizes minimum absolute flow and all minimizing shifts. Equal total
+counts are required. The theorems are explicitly about the signed ledger;
+record-level matching or scheduling edits has not been formalized. All tests
+are synthetic. No clinical accuracy, biological truth, priority, or adoption
+claim. Consult exact-head native CI for proof and replay evidence.
