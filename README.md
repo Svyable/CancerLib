@@ -1,0 +1,87 @@
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+# CancerLib
+
+**Reusable mathematics for cancer-resistance research, formalized in
+Lean 4** — the mathematics layer of the Svyable computational
+oncology program. CancerLib certifies the quantitative and logical
+facts that resistance research reuses: when a measurement determines a
+quantity and when it provably cannot, what the sharp worst-case
+recovery error of an instrument is, and when a single intervention
+point provably blocks every escape route to resistance.
+
+CancerLib certifies *mathematics*. It makes no biological, clinical,
+or therapeutic claims; the toy systems in it are illustrative examples
+of the definitions, not data.
+
+## Two tiers
+
+**Root library (core-only).** Modules directly under `CancerLib/`
+(`PairedDetection`, `Stratified`, `FixedK`, `ReferenceCorrection`,
+`JointLabelLedger`, `JointLabelSchedule`) import `Init` only — no
+Mathlib — and are verified by `bash Checks/verify.sh` (clean builds in
+normal and warning-fatal modes, axiom comparison, fresh kernel replay,
+explicit enumeration controls). See `MODULES.md` for their records.
+
+**Mathlib tier (`mathlib/`).** A separate Lake package at the estate
+Mathlib pin (Lean v4.36.0 / Mathlib
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) — the pin the root library
+reserves — holding the founding seed modules:
+
+| Module | Content | Provenance |
+| --- | --- | --- |
+| `CancerLib.Recovery.MinimaxRecovery` | Sharp minimax recovery under gain uncertainty and bounded noise; scalar reduction at the maximum; panel corollary. | General core of Sven's FormalChem PR #5/#9 (Dec 31, 2026). |
+| `CancerLib.Identification.TwoMeasurement` | One measurement determines one combination (fiber = a line); two independent measurements identify both (Cramer). | Abstract core of certified leaves CHEM-025 / CHEM-041. |
+| `CancerLib.Resistance.TransitionSystem` | Bottleneck theorem for finite resistance transition systems; decidable reachability and bottleneck check; worked five-state example. | Native to CancerLib. |
+
+Build and certification for this tier: `mathlib/README.md`. Its
+records are appended in `MODULES.md`; its proposed receipt edges are
+in `LIBLIB.md` at L1 / PROPOSED only.
+
+**PROPOSED (no Lean claimed):** measurement allocation and detection
+bounds — Cantelli-type bounds and design theory — are specified in
+`mathlib/docs/measurement-allocation.md`, pointing at the running
+Cantelli lane and Dot's axis-design spine rather than duplicating
+them.
+
+## The bottleneck theorem
+
+For a step relation `R` on states `V`, a resistance set `T : Finset V`,
+and states `s, v` with `s ≠ v`:
+
+> If every path from `s` to a state of `T` passes through `v`
+> (`IsBottleneck R T v s`), then no state of `T` is reachable from `s`
+> in the system with `v` deleted
+> (`¬ Relation.ReflTransGen (Avoids R v) s t` for all `t ∈ T`).
+
+The converse also holds, so a bottleneck is *exactly* a single point
+whose removal disconnects the start state from resistance — and the
+property is decidable, so for any concrete finite system the question
+"is this node a bottleneck?" is settled by computation against the
+kernel-checked definitions. (`mathlib/`, `TransitionSystem`.)
+
+## First client
+
+CancerLib's first client is the Svyable computational oncology program
+(evidence-ranked hypotheses and computational lead candidates for
+overcoming drug resistance; the `anticancer-molecules-82` repository,
+its mechanism survey, and its benchmark).
+
+## Label taxonomy
+
+Every claim associated with this library carries exactly one label:
+
+- **PROPOSED** — stated, not yet formalized or proved.
+- **COMPUTATIONAL** — established by a computation or a model, not by
+  experiment.
+- **INDEPENDENTLY REPRODUCED** — re-derived or re-checked by an
+  independent route (for Lean modules: fresh replay at the pin).
+- **EXPERIMENTALLY VALIDATED** — supported by wet-lab experiment.
+  *Nothing in this library is, or could be, in this tier:* the library
+  proves mathematics, and its theorems are labeled by their proof
+  status, never by biological evidence.
+
+## Licenses
+
+Code (Lean sources): 0BSD — see `LICENSE`.
+Documentation and data: CC0 1.0 dedication — see
+`CC0-DOCUMENTATION.md`.

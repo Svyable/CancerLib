@@ -79,3 +79,96 @@ Exact signed integer conservation ledger over the four cyclic paired cells, with
 ## CancerLib.JointLabelSchedule
 
 Research candidate: constructive realization of the preceding exact signed ledger by safe aggregate integer-count transfers. All intermediate counts are nonnegative; every single-edge move has a unit-count refinement, and the exact median cost is attainable. No indexed-record bijection, patient-level evidence, observed diagnostic changes, biological claims, efficacy or priority claim. All controls synthetic. Native source candidate at `65b90fcae4e0f2812a48918172b2206e3243b493`; consult exact-head native CI for the certification verdict. AI-assisted extension, 2027-01-01.
+
+## Mathlib tier — founding seed modules (`mathlib/`)
+
+The three modules below live in the `mathlib/` subpackage at the
+reserved estate Mathlib pin (Lean 4.36.0 / Mathlib
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842). They are a separate Lake
+package from the root library: the root library is core-only, and its
+`Checks/verify.sh` does not certify this tier ("No founding module
+outside this scope is certified by this check" — each tier carries its
+own check). This tier's check is `.github/workflows/mathlib.yml` plus
+the audit at `mathlib/audit/Axioms.lean`.
+
+### CancerLib.Recovery.MinimaxRecovery
+
+CERTIFIED at the pin, Jan 1, 2027 (founding lane). The gain-and-noise
+recovery model (`feasible`, `lo`, `hi`, `gap`); the feasible set is
+exactly the interval `[lo, hi]` (`mem_feasible_iff`); the sharp
+minimax theorem (`minimax_recovery`: error `gap a b C ε / 2`,
+impossibility for every estimator by `minimax_lower`, attainment by
+the midpoint estimator by `midpoint_attains`); the scalar-reduction
+centerpiece (`gap_ambiguity_at_max`: the full gap is realised by two
+scenarios at the maximum `x = C`); the diameter bound
+(`diam_le_gap`); the panel corollary (`joint_feasible_le`).
+Provenance: general core of Sven's FormalChem PR #5 (sharp
+concentration recovery) and PR #9 (panel of instruments with hidden
+failures; ambiguity gaps reproduced at the maximum concentration),
+both merged into the Svyable/FormalChem research branch on
+Dec 31, 2026. Extracted and re-proved abstractly; no chemistry is
+asserted. Certification: build exit 0 with warnings as errors
+(`-DwarningAsError=true`), zero `sorry`/`admit`/`native_decide`, all
+8 headline declarations on exactly the standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`), fresh replay from clean state with
+byte-identical axiom output; repo-native `lake build` exit 0 (2026
+jobs; its log carries Mathlib's module-system import advisories for
+legacy files, which do not fail the build and appear across the
+estate's pin-era repositories). Source SHA-256
+`4dbaf7e8beeaaef33e9890fbf872079aed12e9a26bdb3c56e4efcccdfb3a8250`.
+
+### CancerLib.Identification.TwoMeasurement
+
+CERTIFIED at the pin, Jan 1, 2027 (founding lane). One linear
+measurement of two unknowns determines only the measured combination:
+the fiber is an affine line (`fiber_translation`), with an explicit
+one-parameter family of rival explanations
+(`one_measurement_not_identified`). Two measurements with nonzero
+determinant determine both unknowns (`two_measurements_unique`), with
+the Cramer formulas giving the solution (`cramer_solution`); the
+two-experiment form used by the chemistry clients is
+`two_experiment_unique`. Provenance: abstract linear-algebra core of
+the certified leaves CHEM-025 (`WarburgIdentification.lean`, leaf
+SHA-256 `4894ee19…a8541`) and CHEM-041
+(`DiffusivityCrossProtocol.lean`, leaf SHA-256 `9d084c82…a80e5445fd2`),
+staged Dec 31, 2026. Chemistry stays in FormalChem; this module is
+the reusable core, re-proved from scratch. Certification: build exit
+0 with warnings as errors, zero `sorry`/`admit`/`native_decide`, all
+5 headline declarations on exactly the standard axioms, fresh replay
+from clean state with byte-identical axiom output; `lake build`
+exit 0 as above. Source SHA-256
+`77629190c1f06e21659e4f7632850265e2e5efaed608e47e67946ff7a968432c`.
+
+### CancerLib.Resistance.TransitionSystem
+
+CERTIFIED at the pin, Jan 1, 2027 (founding lane). Paths as lists of
+visited states (`IsPathFrom`); reachability is path existence
+(`reachable_iff_isPathFrom`); the node-deleted relation (`Avoids`);
+bottleneck nodes (`IsBottleneck`); the **bottleneck theorem**
+(`bottleneck_blocks`: if every path from `s` to the resistance set
+`T` passes through `v` and `s ≠ v`, then no state of `T` is reachable
+from `s` with `v` deleted) and its converse
+(`bottleneck_of_not_reachable`); decidable reachability by Finset
+iteration (`reachFinset`, `reachable_iff_mem_reachFinset`, with
+`Decidable` instances for reachability and for `IsBottleneck`); a
+worked five-state example (toy kinase-inhibitor escape graph:
+`toy_reactivate_is_bottleneck`, `toy_gatekeeper_not_bottleneck`, both
+by `decide`) — an illustrative example of the definitions, not data.
+Provenance: native to CancerLib; no donor module. Method ancestry
+(finite-state invariant certificates, Rule-30 genre) is recorded as
+method, not dependency, in `LIBLIB.md`. Certification: build exit 0
+with warnings as errors, zero `sorry`/`admit`/`native_decide`, all 7
+headline declarations on the standard axioms or fewer
+(`isPathFrom_append` and `reachable_iff_isPathFrom` on `propext`
+alone; the rest on exactly the standard three), fresh replay from
+clean state with byte-identical axiom output; `lake build` exit 0 as
+above. Source SHA-256
+`607acf6f6d50fba94001e1db56df0bd4c9eda942b3693e15197a0b239438f080`.
+
+### Measurement allocation and detection bounds — PROPOSED
+
+No Lean claimed. `mathlib/docs/measurement-allocation.md` specifies
+the planned module (Cantelli-type one-sided bounds with attaining
+laws; design-matrix allocation) and names the running lanes it will
+consume (the MathEconLib-ecosystem Cantelli formalization; Dot's
+axis-design spine). PROPOSED in the program's label taxonomy.

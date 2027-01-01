@@ -1,0 +1,28 @@
+name = "cancerlib"
+version = "0.1.0"
+description = "Mathlib tier of CancerLib: reusable mathematics for cancer-resistance research at the estate Mathlib pin — minimax recovery, measurement identifiability, resistance transition systems."
+keywords = ["oncology", "drug-resistance", "identifiability", "minimax", "formal-verification", "lean4"]
+homepage = "https://github.com/Svyable/CancerLib"
+license = "0BSD"
+licenseFiles = ["../LICENSE"]
+defaultTargets = ["CancerLib"]
+platformIndependent = true
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Mathlib is pinned exactly (lake-manifest.json rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842,
+# Lean v4.36.0), the estate Mathlib pin reserved by the root library.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "CancerLib"
+roots = ["CancerLib"]
+globs = ["CancerLib.*"]
+
+[lean_lib.leanOptions]
+warningAsError = true
