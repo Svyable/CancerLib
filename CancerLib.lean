@@ -1,2 +1,3 @@
 -- SPDX-License-Identifier: 0BSD
 import CancerLib.PairedDetection
+import CancerLib.Stratified

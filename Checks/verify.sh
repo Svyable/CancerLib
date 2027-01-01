@@ -16,13 +16,14 @@ for mode in normal strict; do
     fi
     lake build
     lake env lean -DwarningAsError=true -o PairedAudit.olean Checks/PairedAudit.lean | tee axioms.log
+    lake env lean -DwarningAsError=true Checks/StratifiedAudit.lean | tee -a axioms.log
     python3 Checks/axioms.py axioms.log
     if [[ "$mode" == strict ]]; then
-      lake env leanchecker --fresh CancerLib.PairedDetection
+      lake env leanchecker --fresh CancerLib
     fi
   )
 done
 diff -u "$work/normal/axioms.log" "$work/strict/axioms.log"
-python3 Checks/paired.py | tee "$work/python"
-python3 -O Checks/paired.py | tee "$work/optimized"
+{ python3 Checks/paired.py; python3 Checks/stratified.py; } | tee "$work/python"
+{ python3 -O Checks/paired.py; python3 -O Checks/stratified.py; } | tee "$work/optimized"
 diff -u "$work/python" "$work/optimized"
