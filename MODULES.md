@@ -47,3 +47,15 @@ passed. The build and warning-fatal rebuild reported the same allowed
 axioms for all 15 library theorems. Both Python modes checked 216
 two-stratum margins and 13,797 allocations in addition to the paired
 tests. The seven new statements are about arithmetic, not measured effects.
+
+## CancerLib.ReferenceCorrection
+
+Candidate extension: exact joint corrected counts under a shared hypothetical
+reference-label flip budget. The index labels remain fixed. No assumption of
+biological truth, actual error rate, clinical utility, or historical priority.
+It reuses `PairedDetection.Feasible` and `sharp` and proves the minimum number
+of flips for each pair of corrected counts, including sharp marginal endpoints,
+zero-error recovery and the two-flip price of moving a positive across index
+cells at fixed total. All fixtures are synthetic. Source and 20 named audit
+targets are enrolled in the native verification workflow; consult exact-head
+CI for execution evidence. No external client or L4 adoption is claimed.
