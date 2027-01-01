@@ -48,10 +48,19 @@ axioms for all 15 library theorems. Both Python modes checked 216
 two-stratum margins and 13,797 allocations in addition to the paired
 tests. The seven new statements are about arithmetic, not measured effects.
 
-## CancerLib.FixedK • PROPOSED
+## CancerLib.FixedK • INDEPENDENTLY REPRODUCED
 
 Native Svyable extension of CancerLib.Stratified at
 45039408a3409952f0d70ce14946ebf3bd5e01c5 for the H001 sensitivity
 analysis. Extends two-row attainment to every feasible fixed k ≥ 2
 with positive comparison margins. See docs/fixed-k.md. Init only.
 No new external dependency or adopted client is claimed.
+
+AI-assisted native construction. [PR replay](https://github.com/Svyable/CancerLib/actions/runs/53111093515)
+for head dacea04fecf488d4420505c2a6cedb826198788f and base
+45039408a3409952f0d70ce14946ebf3bd5e01c5 passed both builds, the
+18 named audits, fresh kernel replay and both Python modes (445
+fixed-count margin checks). FixedK.lean SHA-256
+b8077326e65cb2274fea25da597a9d0f91bfb7a34e619708905c312234d78ca3.
+exchange has no axioms. fixed_min and fixed_max use propext and Quot.sound.
+The separate local client removal run is inconclusive. No L4 credit.

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Exact extrema with a fixed number of shared strata
 
-PROPOSED • Svyable CancerLib • H001 sensitivity analysis
+INDEPENDENTLY REPRODUCED • Svyable CancerLib • H001 sensitivity analysis
 
 Keep the Table semantics from Stratified. For 2 ≤ k ≤ min(l,h+m)
 and positive h and m set C = h+m+1−k. Among tables with these totals,
