@@ -75,3 +75,7 @@ Exact joint corrected counts under a shared hypothetical reference-label flip bu
 
 INDEPENDENTLY REPRODUCED on the source at `8d9d23cfd434f68973339b0447070cae1b0fb41a`.
 Exact signed integer conservation ledger over the four cyclic paired cells, with both label columns hypothetically mutable. For equal total counts the four-point median characterizes minimum absolute flow and the full interval of minimizing shifts. All tests synthetic; no record-level matching or scheduling theorem, biological accuracy, efficacy, priority or downstream adoption claimed. [Exact push replay](https://github.com/Svyable/CancerLib/actions/runs/53113264117) passed two clean builds, 31 new named standard-only audits, fresh native kernel replay and identical Python controls. Current integration preserves all earlier modules and audits; consult exact-head native CI.
+
+## CancerLib.JointLabelSchedule
+
+Research candidate: constructive realization of the preceding exact signed ledger by safe aggregate integer-count transfers. All intermediate counts are nonnegative; every single-edge move has a unit-count refinement, and the exact median cost is attainable. No indexed-record bijection, patient-level evidence, observed diagnostic changes, biological claims, efficacy or priority claim. All controls synthetic. Native source candidate at `65b90fcae4e0f2812a48918172b2206e3243b493`; consult exact-head native CI for the certification verdict. AI-assisted extension, 2027-01-01.
