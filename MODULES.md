@@ -82,4 +82,8 @@ INDEPENDENTLY REPRODUCED, [merged-main exact replay](https://github.com/Svyable/
 
 ## CancerLib.JointLabelParity
 
-Research candidate: the exact min bit-edit count is the larger opposite-cell absolute change sum, giving a direct O(1) arithmetic equivalent of the signed cycle median schedule. All cases synthetic, no individual matching, biological accuracy, empirical claim or priority claim. Exact candidate CI required before certification. AI-assisted, 2027-01-01.
+INDEPENDENTLY REPRODUCED, [merged-main exact replay](https://github.com/Svyable/CancerLib/actions/runs/53129200134): the exact min bit-edit count is the larger opposite-cell absolute change sum, giving a direct O(1) arithmetic equivalent of the signed cycle median schedule. All cases synthetic, no individual matching, biological accuracy, empirical claim or priority claim. 117 distinct permitted named targets, including 15 new, and two clean builds, fresh replays and 819,423 new exact circulation checks passed. AI-assisted, 2027-01-01.
+
+## CancerLib.JointLabelDirectTransport
+
+Research candidate, not yet certified: explicit two-by-two block coupling, maximal cross-parity matching followed by residual same-parity matching, then retained diagonal counts. A single full nonnegative aggregate transport attains both least changed-record count and least bit-edit cost. All data synthetic; no patient identification, empirical or priority claim. Exact candidate CI and independent replay required.
