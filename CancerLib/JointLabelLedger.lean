@@ -36,7 +36,7 @@ def ofPaired (n r p m : Nat) : Counts :=
 theorem ofPaired_total {n r p m : Nat} (h : Feasible n r p m) :
     (ofPaired n r p m).total = n := by
   have he := (PairedDetection.sharp n r p m).mp h
-  unfold ofPaired Counts.total
+  change n - (m + p) + m + (r - m) + (p - (r - m)) = n
   omega
 
 theorem ofPaired_margins {n r p m : Nat} (h : Feasible n r p m) :
@@ -44,7 +44,7 @@ theorem ofPaired_margins {n r p m : Nat} (h : Feasible n r p m) :
       (ofPaired n r p m).c11 + (ofPaired n r p m).c10 = p ∧
       (ofPaired n r p m).c01 = m := by
   have he := (PairedDetection.sharp n r p m).mp h
-  unfold ofPaired
+  change m + (r - m) = r ∧ (r - m) + (p - (r - m)) = p ∧ m = m
   omega
 
 /-- Four signed integers, used both for flows and centered offsets. -/
@@ -107,7 +107,7 @@ private theorem abs_pair (t a b : Int) :
     absZ (t + lo a b) + absZ (t + hi a b) = absZ (t + a) + absZ (t + b) := by
   by_cases h : a ≤ b
   · simp [lo, hi, h]
-  · simp only [lo, hi, if_neg h]
+  · simp only [lo, hi, ite_eq_right h]
     omega
 
 /-- A five-comparator sorting network. No choice or unbounded search. -/
