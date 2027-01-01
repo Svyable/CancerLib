@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Standardization when one group has no detections
 
-PROPOSED pending replay. H001 motivated the question. No patient data.
+INDEPENDENTLY REPRODUCED. H001 motivated the question. No patient data.
 This native derivation uses direct standardization, positivity and an
 integer representation of rational sums. No imported proof or priority claim.
 

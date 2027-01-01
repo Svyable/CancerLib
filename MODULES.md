@@ -34,7 +34,16 @@ adjustments and external adoption require separate evidence.
 
 ## CancerLib.Stratified
 
-PROPOSED until exact-head verification. [Specification](docs/stratified.md).
+INDEPENDENTLY REPRODUCED. [Specification](docs/stratified.md).
 Svyable program, AI-assisted native extension, 2027-01-01. Init only,
 same Lean and estate pins. Client H001 asks what an unreported stratifier
 can change when one group has zero hits. Seven public theorem audits.
+
+Donor source SHA-256 b2f16bb1d3af3bc7f73d94106953bde87db09f5f6b59d3ab2ca770f672a85ac9
+at [84752f3a](https://github.com/Svyable/CancerLib/commit/84752f3afa643c5c2444749775b51f23aef115db).
+[Exact-head replay](https://github.com/Svyable/CancerLib/actions/runs/53107459014)
+and [PR checks](https://github.com/Svyable/CancerLib/actions/runs/53107471598)
+passed. The build and warning-fatal rebuild reported the same allowed
+axioms for all 15 library theorems. Both Python modes checked 216
+two-stratum margins and 13,797 allocations in addition to the paired
+tests. The seven new statements are about arithmetic, not measured effects.
