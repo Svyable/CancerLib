@@ -178,7 +178,9 @@ theorem zero_budget (n r p m t x : Nat) :
     have h := (PairedDetection.sharp n r p m).mp hobs
     unfold required gap at hk
     exact ⟨hobs, by omega, by omega⟩
-  · rintro ⟨hobs, rfl, rfl⟩
+  · rintro ⟨hobs, ht, hx⟩
+    subst t
+    subst x
     have h := (PairedDetection.sharp n r p m).mp hobs
     unfold required gap
     exact ⟨hobs, by omega, by omega, by omega, by omega⟩
