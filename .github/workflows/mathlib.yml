@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: 0BSD
+name: Mathlib tier
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned toolchain
+        run: |
+          set -euo pipefail
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Mathlib tier, warning-fatal, axiom audit
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          grep -Fx 'leanprover/lean4:v4.36.0' mathlib/lean-toolchain
+          if grep -rnE '\b(sorry|admit|native_decide)\b' mathlib/CancerLib/ mathlib/CancerLib.lean; then
+            echo "forbidden construct found"
+            exit 1
+          fi
+          cd mathlib
+          lake exe cache get
+          lake build
+          lake env lean -DwarningAsError=true audit/Axioms.lean > axiom-audit.txt 2>&1
+          cat axiom-audit.txt
+          python3 - << 'EOF'
+          import re, sys
+          standard = {"propext", "Classical.choice", "Quot.sound"}
+          bad = []
+          seen = 0
+          for line in open("axiom-audit.txt"):
+              m = re.search(r"depends on axioms: \[(.*)\]", line)
+              if m:
+                  seen += 1
+                  axioms = {a.strip() for a in m.group(1).split(",") if a.strip()}
+                  if not axioms <= standard:
+                      bad.append(line.strip())
+              elif "does not depend on any axioms" in line:
+                  seen += 1
+              elif "error" in line.lower():
+                  bad.append(line.strip())
+          if seen != 20:
+              bad.append(f"expected 20 axiom reports, saw {seen}")
+          if bad:
+              print("AXIOM AUDIT FAILED:")
+              print("\n".join(bad))
+              sys.exit(1)
+          print("axiom audit clean: 20 declarations, standard axioms only")
+          EOF

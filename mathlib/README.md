@@ -1,0 +1,43 @@
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+# CancerLib — Mathlib tier (founding seed modules)
+
+This subpackage holds the three founding seed modules of CancerLib at
+the estate Mathlib pin (Lean v4.36.0 / Mathlib
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) — the pin the root library
+reserves in its module registry. It is a separate Lake package from
+the root library on purpose: the root library is core-only
+(`import Init`, no Mathlib) with its own fast kernel-replay check
+(`Checks/verify.sh`), and this tier must not entangle that build.
+
+## Modules
+
+| Module | Content |
+| --- | --- |
+| `CancerLib.Recovery.MinimaxRecovery` | Sharp minimax error for recovery under gain uncertainty and bounded noise; the worst ambiguity gap is attained at the maximum (scalar reduction); midpoint estimator attains the bound; panel corollary. General core of Sven's FormalChem PR #5/#9 results (Dec 31, 2026). |
+| `CancerLib.Identification.TwoMeasurement` | One linear measurement of two unknowns determines only one combination (fiber = a line; explicit non-identifiability family); two independent measurements determine both (Cramer). Abstract core of the certified CHEM-025 / CHEM-041 leaves. |
+| `CancerLib.Resistance.TransitionSystem` | Finite resistance transition systems; the bottleneck theorem (blocking a bottleneck blocks all escape) and its converse; decidable reachability and bottleneck check; a worked five-state example (illustrative, not data). Native to CancerLib. |
+
+Per-module provenance and certification records are in the root
+`MODULES.md`; proposed cross-library receipt edges are in the root
+`LIBLIB.md` (L1 / PROPOSED only).
+
+## Certification
+
+Every module is certified at the estate standard at the pin: build
+exit 0 with warnings as errors, zero `sorry`/`admit`/`native_decide`,
+`#print axioms` for every headline declaration showing exactly the
+standard axioms (`propext`, `Classical.choice`, `Quot.sound`) or fewer
+(`audit/Axioms.lean`), and a fresh replay from clean state reproducing
+the build with byte-identical axiom output.
+
+## Building
+
+```sh
+cd mathlib
+lake exe cache get   # fetch the pinned Mathlib cache
+lake build
+lake env lean audit/Axioms.lean
+```
+
+Code (Lean sources): 0BSD — see `../LICENSE`. Documentation: CC0 1.0 —
+see `../CC0-DOCUMENTATION.md`.

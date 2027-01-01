@@ -1,0 +1,18 @@
+# CC0 dedication — documentation and data
+
+The documentation and data files of this repository (Markdown files,
+including `README.md`, `MODULES.md`, `LIBLIB.md`, and everything under
+`docs/`) are dedicated to the public domain under CC0 1.0 Universal:
+
+The person who associated a work with this deed has dedicated the work
+to the public domain by waiving all of his or her rights to the work
+worldwide under copyright law, including all related and neighboring
+rights, to the extent allowed by law.
+
+You can copy, modify, distribute and perform the work, even for
+commercial purposes, all without asking permission.
+
+Full text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Code (the Lean sources) is licensed separately under the 0BSD license in
+`LICENSE`.
