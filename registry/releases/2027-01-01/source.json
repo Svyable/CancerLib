@@ -1,0 +1,11 @@
+{
+  "publisher": "National Cancer Institute",
+  "title": "A to Z List of Cancer Drugs",
+  "url": "https://www.cancer.gov/about-cancer/treatment/drugs/cancer-drugs",
+  "accessed": "2027-01-01",
+  "scope": "public-name-reference",
+  "structure_release": "none",
+  "patent_status": "unassessed",
+  "characterization": "not-curated",
+  "evidence": "see evidence.csv for curated study comparisons"
+}

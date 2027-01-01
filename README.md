@@ -13,6 +13,14 @@ CancerLib certifies *mathematics*. It makes no biological, clinical,
 or therapeutic claims; the toy systems in it are illustrative examples
 of the definitions, not data.
 
+## CancerLib 82
+
+The [open molecular registry](registry/README.md) pairs 82 public NCI
+brand and generic names and checks two published trial comparisons.
+This separate data project includes no private structures. Read the
+[draft founding charter](docs/founding-charter.md) and release rules
+before contributing. Never submit confidential material to GitHub.
+
 ## Two tiers
 
 **Root library (core-only).** Modules directly under `CancerLib/`
@@ -82,6 +90,6 @@ Every claim associated with this library carries exactly one label:
 
 ## Licenses
 
-Code (Lean sources): 0BSD — see `LICENSE`.
+Code (Lean and registry Python sources): 0BSD — see `LICENSE`.
 Documentation and data: CC0 1.0 dedication — see
 `CC0-DOCUMENTATION.md`.

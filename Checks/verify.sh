@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: 0BSD
 set -euo pipefail
+python3 -B -m unittest discover -s registry
+python3 -B registry/registry.py
 grep -Fx 'leanprover/lean4:v4.36.0' lean-toolchain
 lean --version | grep -F 'version 4.36.0'
 if grep -Enw 'sorry|admit|axiom|native_decide' CancerLib.lean CancerLib/*.lean Checks/*.lean; then exit 1; fi
