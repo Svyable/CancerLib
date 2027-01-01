@@ -40,7 +40,7 @@ private theorem separated_lt (a b c d : Int)
   unfold crossA crossB absZ
   have hp : 0 ≤ b-a := by omega
   have hn : ¬ 0 ≤ d-c := by omega
-  rw [if_pos hp, if_neg hn]
+  rw [ite_eq_left hp, ite_eq_right hn]
   split <;> split <;> omega
 
 private theorem separated_rev_lt (a b c d : Int)
@@ -49,7 +49,7 @@ private theorem separated_rev_lt (a b c d : Int)
   unfold crossA crossB absZ
   have hn : ¬ 0 ≤ b-a := by omega
   have hp : 0 ≤ d-c := by omega
-  rw [if_neg hn, if_pos hp]
+  rw [ite_eq_right hn, ite_eq_left hp]
   split <;> split <;> omega
 
 /-- If one pairing has the larger total within-pair length, the two closed
@@ -68,18 +68,18 @@ theorem overlap_of_longer_pairing (a b c d : Int)
   by_cases had : a ≤ d
   · by_cases hbc : b ≤ c
     · by_cases hab : a ≤ b
-      · exact ⟨b, Or.inl ⟨hab, by omega⟩, Or.inl ⟨le_rfl,hbc⟩⟩
-      · exact ⟨a, Or.inl ⟨le_rfl,had⟩, Or.inl ⟨by omega,by omega⟩⟩
+      · exact ⟨b, Or.inl ⟨hab, by omega⟩, Or.inl ⟨by omega,hbc⟩⟩
+      · exact ⟨a, Or.inl ⟨by omega,had⟩, Or.inl ⟨by omega,by omega⟩⟩
     · by_cases hac : a ≤ c
-      · exact ⟨c, Or.inl ⟨hac,by omega⟩, Or.inr ⟨le_rfl,by omega⟩⟩
-      · exact ⟨a, Or.inl ⟨le_rfl,had⟩, Or.inr ⟨by omega,by omega⟩⟩
+      · exact ⟨c, Or.inl ⟨hac,by omega⟩, Or.inr ⟨by omega,by omega⟩⟩
+      · exact ⟨a, Or.inl ⟨by omega,had⟩, Or.inr ⟨by omega,by omega⟩⟩
   · by_cases hbc : b ≤ c
     · by_cases hdb : d ≤ b
-      · exact ⟨b, Or.inr ⟨hdb,by omega⟩, Or.inl ⟨le_rfl,hbc⟩⟩
-      · exact ⟨d, Or.inr ⟨le_rfl,by omega⟩, Or.inl ⟨by omega,by omega⟩⟩
+      · exact ⟨b, Or.inr ⟨hdb,by omega⟩, Or.inl ⟨by omega,hbc⟩⟩
+      · exact ⟨d, Or.inr ⟨by omega,by omega⟩, Or.inl ⟨by omega,by omega⟩⟩
     · by_cases hdc : d ≤ c
-      · exact ⟨c, Or.inr ⟨hdc,by omega⟩, Or.inr ⟨le_rfl,by omega⟩⟩
-      · exact ⟨d, Or.inr ⟨le_rfl,by omega⟩, Or.inr ⟨by omega,by omega⟩⟩
+      · exact ⟨c, Or.inr ⟨hdc,by omega⟩, Or.inr ⟨by omega,by omega⟩⟩
+      · exact ⟨d, Or.inr ⟨by omega,by omega⟩, Or.inr ⟨by omega,by omega⟩⟩
 
 def pairMax (v : Quad) : Int :=
   if crossA v.a v.b v.c v.d ≤ crossB v.a v.b v.c v.d
@@ -141,13 +141,13 @@ theorem medianCost_eq_pairMax (v : Quad) : medianCost v = pairMax v := by
     change medianCost v = (if crossA a b c d ≤ crossB a b c d
       then crossB a b c d else crossA a b c d)
     by_cases h : crossA a b c d ≤ crossB a b c d
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       obtain ⟨q,hq⟩ := crossB_attain a b c d h
       have hl := median_lower v q
       change cost (shift v q) = crossB a b c d at hq
       rw [hq] at hl
       omega
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       obtain ⟨q,hq⟩ := crossA_attain a b c d (by omega)
       have hl := median_lower v q
       change cost (shift v q) = crossA a b c d at hq
