@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Paired binary detection — specification
 
-PROPOSED · Svyable CancerLib · H001 · 2027-01-01
+INDEPENDENTLY REPRODUCED · Svyable CancerLib · H001 · 2027-01-01
 
 For n complete pairs with r reference positives and p index positives,
 the feasible counts of reference-only calls are exactly the integers

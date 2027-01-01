@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: 0BSD
+set -euo pipefail
+grep -Fx 'leanprover/lean4:v4.36.0' lean-toolchain
+lean --version | grep -F 'version 4.36.0'
+if grep -Enw 'sorry|admit|axiom|native_decide' CancerLib.lean CancerLib/*.lean Checks/*.lean; then exit 1; fi
+work=$(mktemp -d)
+echo "Audit directory $work"
+for mode in normal strict; do
+  mkdir -p "$work/$mode"
+  cp -R CancerLib CancerLib.lean Checks lakefile.toml lake-manifest.json lean-toolchain "$work/$mode/"
+  (
+    cd "$work/$mode"
+    if [[ "$mode" == strict ]]; then
+      printf '\n[leanOptions]\nwarningAsError = true\n' >> lakefile.toml
+    fi
+    lake build
+    lake env lean -DwarningAsError=true -o PairedAudit.olean Checks/PairedAudit.lean | tee axioms.log
+    python3 Checks/axioms.py axioms.log
+    if [[ "$mode" == strict ]]; then
+      lake env leanchecker --fresh CancerLib.PairedDetection
+    fi
+  )
+done
+diff -u "$work/normal/axioms.log" "$work/strict/axioms.log"
+python3 Checks/paired.py | tee "$work/python"
+python3 -O Checks/paired.py | tee "$work/optimized"
+diff -u "$work/python" "$work/optimized"

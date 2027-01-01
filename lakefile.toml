@@ -1,0 +1,6 @@
+name = "CancerLib"
+version = "0.1.0"
+defaultTargets = ["CancerLib"]
+
+[[lean_lib]]
+name = "CancerLib"
