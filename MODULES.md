@@ -3,7 +3,7 @@
 
 ## CancerLib.PairedDetection
 
-PROPOSED pending exact-head verification. General mathematics only.
+INDEPENDENTLY REPRODUCED. General mathematics only.
 Svyable research program, 2027-01-01, AI-assisted. Native Lean formulation
 of classical Fréchet overlap bounds, partially audited pairs, an exact
 agreement consistency criterion and arbitrary binary completion.
@@ -17,3 +17,17 @@ Run `bash Checks/verify.sh` in the project root.
 Independent clean builds, warning-fatal pass, axiom comparison, fresh
 kernel replay and explicit enumerations including optimized Python.
 No founding module outside this scope is certified by this check.
+
+Certification for donor source SHA-256
+`19502d28628474d622d3a4456857f813fbe43feb54396c437560382691b5ede1`
+at [71fb35c](https://github.com/Svyable/CancerLib/commit/71fb35ccf3d11915cdea4bbfecfc80d3304dd53f).
+[Exact push run 53103609305](https://github.com/Svyable/CancerLib/actions/runs/53103609305)
+passed two builds with identical axiom output and fresh kernel replay.
+All eight theorem audits use subsets of propext, Classical.choice and
+Quot.sound. Python and python3 -O each checked 11,024 margin cases,
+728,689 audit combinations and 11,024 agreement cases. The first local
+draft used a transitivity projection unavailable in the minimal imports.
+It was replaced by Nat.le_trans before publication.
+
+This receipt covers the mathematics only. Biological conclusions, causal
+adjustments and external adoption require separate evidence.
