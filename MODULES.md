@@ -86,7 +86,15 @@ INDEPENDENTLY REPRODUCED, [merged-main exact replay](https://github.com/Svyable/
 
 ## CancerLib.JointLabelDirectTransport
 
-Research candidate, not yet certified: explicit two-by-two block coupling, maximal cross-parity matching followed by residual same-parity matching, then retained diagonal counts. A single full nonnegative aggregate transport attains both least changed-record count and least bit-edit cost. All data synthetic; no patient identification, empirical or priority claim. Exact candidate CI and independent replay required.
+INDEPENDENTLY REPRODUCED, [merged-main exact replay](https://github.com/Svyable/CancerLib/actions/runs/53135515156): explicit two-by-two block coupling, maximal cross-parity matching followed by residual same-parity matching, then retained diagonal counts. A single full nonnegative aggregate transport attains both least changed-record count and least bit-edit cost. All data synthetic; no patient identification, empirical or priority claim. 138 distinct permitted audits on that merged main.
+
+## CancerLib.ThreeLabelMargins
+
+INDEPENDENTLY REPRODUCED, [merged-main exact replay](https://github.com/Svyable/CancerLib/actions/runs/53142089028). Sharp attainable triple, union and joint-miss cardinality intervals from singles and pairs; 155 distinct permitted named targets across root suite, including 17 new. All controls synthetic, no empirical or clinical conclusion.
+
+## CancerLib.TwoStageAudit
+
+Research candidate: weighted Pascal count relations, rejection and expected-size numerators, exact threshold/cap distinction, historical aggregate fixtures from Orden's published audit. No donor code, no clinical recommendation, no global optimality or priority claim. Exact-head native verification and fresh replay required.
 
 ## Mathlib tier — founding seed modules (`mathlib/`)
 
