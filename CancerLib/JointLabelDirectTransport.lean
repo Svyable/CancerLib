@@ -363,6 +363,12 @@ def fullDirect (old new : Counts) : Transport :=
     ⟨p.oo.aa+(old.c01 : Int)-pos v.b,p.oo.ab,p.oo.ba,
       p.oo.bb+(old.c10 : Int)-pos v.d⟩⟩
 
+private theorem retained_spec (o n : Nat) :
+    0 ≤ (o : Int)-pos ((o : Int)-n) ∧
+      (o : Int)-pos ((o : Int)-n)+pos (-((o : Int)-n)) = (n : Int) := by
+  unfold pos
+  split <;> split <;> omega
+
 theorem fullDirect_ok (old new : Counts) (ht : old.total = new.total) :
     (fullDirect old new).ok (oldEven old) (oldOdd old) (oldEven new) (oldOdd new) := by
   let v := delta old new
@@ -381,23 +387,33 @@ theorem fullDirect_ok (old new : Counts) (ht : old.total = new.total) :
   simp only [Block.nonneg] at hn
   simp only [Pair.add,Block.rows,Block.cols,supplyEven,supplyOdd,demandEven,demandOdd]
     at re1 re2 ro1 ro2 ce1 ce2 co1 co2
-  have ha := pos_parts v.a
-  have hb := pos_parts v.b
-  have hc := pos_parts v.c
-  have hd := pos_parts v.d
-  have va : v.a=(old.c00 : Int)-new.c00 := rfl
-  have vb : v.b=(old.c01 : Int)-new.c01 := rfl
-  have vc : v.c=(old.c11 : Int)-new.c11 := rfl
-  have vd : v.d=(old.c10 : Int)-new.c10 := rfl
+  have ha := retained_spec old.c00 new.c00
+  have hb := retained_spec old.c01 new.c01
+  have hc := retained_spec old.c11 new.c11
+  have hd := retained_spec old.c10 new.c10
+  change 0 ≤ (old.c00 : Int)-pos v.a ∧
+    (old.c00 : Int)-pos v.a+pos (-v.a) = (new.c00 : Int) at ha
+  change 0 ≤ (old.c01 : Int)-pos v.b ∧
+    (old.c01 : Int)-pos v.b+pos (-v.b) = (new.c01 : Int) at hb
+  change 0 ≤ (old.c11 : Int)-pos v.c ∧
+    (old.c11 : Int)-pos v.c+pos (-v.c) = (new.c11 : Int) at hc
+  change 0 ≤ (old.c10 : Int)-pos v.d ∧
+    (old.c10 : Int)-pos v.d+pos (-v.d) = (new.c10 : Int) at hd
   change (Transport.mk p.eo p.oe
     ⟨p.ee.aa+(old.c00 : Int)-pos v.a,p.ee.ab,p.ee.ba,
       p.ee.bb+(old.c11 : Int)-pos v.c⟩
     ⟨p.oo.aa+(old.c01 : Int)-pos v.b,p.oo.ab,p.oo.ba,
       p.oo.bb+(old.c10 : Int)-pos v.d⟩).ok
     (oldEven old) (oldOdd old) (oldEven new) (oldOdd new)
-  simp only [Transport.ok,Block.nonneg,Pair.add,Block.rows,Block.cols,oldEven,oldOdd,
-    Pair.mk.injEq]
-  omega
+  refine ⟨⟨hn.1,hn.2.1,?_,?_⟩,?_,?_,?_,?_⟩
+  · simp only [Block.nonneg]
+    omega
+  · simp only [Block.nonneg]
+    omega
+  · apply pair_eq <;> simp only [Pair.add,Block.rows,oldEven] <;> omega
+  · apply pair_eq <;> simp only [Pair.add,Block.rows,oldOdd] <;> omega
+  · apply pair_eq <;> simp only [Pair.add,Block.cols,oldEven] <;> omega
+  · apply pair_eq <;> simp only [Pair.add,Block.cols,oldOdd] <;> omega
 
 theorem fullDirect_costs (old new : Counts) (ht : old.total = new.total) :
     (fullDirect old new).changed = fewestChanged old new ∧
