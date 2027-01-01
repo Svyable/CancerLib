@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: 0BSD
+name: Paired detection
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned toolchain
+        run: |
+          set -euo pipefail
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Whole build, clean replay, axioms and controls
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          bash Checks/verify.sh
