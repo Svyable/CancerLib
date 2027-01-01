@@ -31,3 +31,36 @@ def run():
 
 if __name__ == '__main__':
     run()
+
+
+def fixed():
+    # Enumerate ordered rows without the endpoint formulas.
+    tables = {(0,0,0): {Fraction(0)}}
+    checked = 0
+    for k in range(1,7):
+        new = {}
+        for (l,h,m),xs in tables.items():
+            for a,b,c in product(range(1,8-l),range(6-h),range(6-m)):
+                if b+c:
+                    new.setdefault((l+a,h+b,m+c),set()).update(
+                        x+Fraction(a*b,b+c) for x in xs)
+        tables = new
+        for l,h,m in product(range(1,8),range(6),range(6)):
+            xs = tables.get((l,h,m))
+            require(bool(xs)==(k<=min(l,h+m)), (k,l,h,m))
+            if not xs or not h or not m or k==1:
+                continue
+            C = h+m+1-k
+            require(min(xs)==max(Fraction(h,C),k-m), (k,l,h,m,'min'))
+            require(max(xs)==l-max(Fraction(m,C),k-h), (k,l,h,m,'max'))
+            checked += 1
+        if k==1:
+            require(min(tables[2,1,1])>Fraction(1,2),'one row')
+        if k==2:
+            require(min(tables[3,2,0])>2,'no misses')
+    require(checked>0, 'coverage')
+    print('Fixed k margins',checked)
+
+
+if __name__ == '__main__':
+    fixed()
