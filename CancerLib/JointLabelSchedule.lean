@@ -95,6 +95,7 @@ private theorem move_cost (m : Move) : cost (moveFlow m) = absZ m.amount := by
   cases m with
   | mk e a =>
     cases e <;> simp [moveFlow, cost, absZ]
+    all_goals rfl
 
 theorem net_cost_le (ms : List Move) : cost (net ms) ≤ scheduleCost ms := by
   induction ms with
@@ -188,32 +189,32 @@ theorem zero_edge_schedule {old new : Counts} {f : Quad}
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, ha]
-        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.b, b⟩, ⟨.c, c⟩, ⟨.d, d⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, ha]
-        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.b, b⟩, ⟨.c, c⟩, ⟨.d, d⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, ha]
-        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.b, b⟩, ⟨.d, d⟩, ⟨.c, c⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, ha]
-        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.b, b⟩, ⟨.c, c⟩, ⟨.d, d⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, ha]
-        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.b, b⟩, ⟨.c, c⟩, ⟨.d, d⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, ha]
-        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.c, c⟩, ⟨.b, b⟩, ⟨.d, d⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
@@ -223,7 +224,7 @@ theorem zero_edge_schedule {old new : Counts} {f : Quad}
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, ha]
-        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, ha, absZ, Int.add_assoc, Int.add_comm]
     · by_cases h1 : 0 ≤ c <;> by_cases h2 : 0 ≤ d <;>
         by_cases h3 : 0 ≤ a
       · refine ⟨[⟨.c, c⟩, ⟨.d, d⟩, ⟨.a, a⟩], ?_, ?_, ?_⟩
@@ -260,49 +261,49 @@ theorem zero_edge_schedule {old new : Counts} {f : Quad}
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hb]
-        · simp [scheduleCost, cost, hb, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hb, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.a, a⟩, ⟨.d, d⟩, ⟨.c, c⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hb]
-        · simp [scheduleCost, cost, hb, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hb, absZ, Int.add_assoc, Int.add_comm]
     · by_cases h1 : 0 ≤ d <;> by_cases h2 : 0 ≤ a <;>
         by_cases h3 : 0 ≤ b
       · refine ⟨[⟨.d, d⟩, ⟨.a, a⟩, ⟨.b, b⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hc]
-        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.d, d⟩, ⟨.a, a⟩, ⟨.b, b⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hc]
-        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.d, d⟩, ⟨.a, a⟩, ⟨.b, b⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hc]
-        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.d, d⟩, ⟨.b, b⟩, ⟨.a, a⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hc]
-        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.d, d⟩, ⟨.a, a⟩, ⟨.b, b⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hc]
-        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.d, d⟩, ⟨.a, a⟩, ⟨.b, b⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hc]
-        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.a, a⟩, ⟨.d, d⟩, ⟨.b, b⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hc]
-        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hc, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.b, b⟩, ⟨.a, a⟩, ⟨.d, d⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
@@ -314,32 +315,32 @@ theorem zero_edge_schedule {old new : Counts} {f : Quad}
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hd]
-        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.a, a⟩, ⟨.b, b⟩, ⟨.c, c⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hd]
-        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.a, a⟩, ⟨.b, b⟩, ⟨.c, c⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hd]
-        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.a, a⟩, ⟨.c, c⟩, ⟨.b, b⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hd]
-        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.a, a⟩, ⟨.b, b⟩, ⟨.c, c⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hd]
-        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.a, a⟩, ⟨.b, b⟩, ⟨.c, c⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hd]
-        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm]
       · refine ⟨[⟨.b, b⟩, ⟨.a, a⟩, ⟨.c, c⟩], ?_, ?_, ?_⟩
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
@@ -349,7 +350,7 @@ theorem zero_edge_schedule {old new : Counts} {f : Quad}
         · simp only [SafeRun, Nonnegative, applyFlow, moveFlow, asQuad, Quad.mk.injEq]
           omega
         · simp [net, addQuad, moveFlow, hd]
-        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+        · simp [scheduleCost, cost, hd, absZ, Int.add_assoc, Int.add_comm]
 
 /-- The sharp median cost is attained by a safe aggregate integer schedule. -/
 theorem optimal_schedule {old new : Counts} (ht : old.total = new.total) :
@@ -443,8 +444,6 @@ theorem safe_move_units {s t : Quad} {m : Move} (h : SafeRun s [m] t) :
   have he : applyFlow s (moveFlow m) = t := h.2.2
   have hm : (⟨m.edge, signedAmount forward n⟩ : Move) = m := by
     rw [hn]
-    cases m
-    rfl
   have hg : unitState s m.edge forward n = t := by
     unfold unitState
     rw [hm]
