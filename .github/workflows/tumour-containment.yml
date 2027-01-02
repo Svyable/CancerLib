@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: 0BSD
+name: Tumour containment
+on:
+  push:
+    branches: [main]
+    paths: &paths ['mathlib/CancerLib/Resistance/Containment.lean', 'mathlib/checks/tumour*', 'mathlib/lean-toolchain', 'mathlib/lakefile.toml', 'mathlib/lake-manifest.json', '.github/workflows/tumour-containment.yml']
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  containment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [controls, fresh-replay]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Exact-fraction control
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          python3 -I mathlib/checks/tumour_containment.py
+      - name: Build the Mathlib tier
+        shell: bash
+        run: |
+          curl --retry 5 -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd mathlib
+          lake exe cache get
+          lake build
+      - name: Break statements, audit and replay
+        working-directory: mathlib
+        run: lake env bash checks/tumour-containment.sh ${{ matrix.part }}

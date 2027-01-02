@@ -50,3 +50,16 @@ no custom axioms.
 #print axioms CancerLib.Trials.exists_drift_above
 #print axioms CancerLib.Trials.randomOrder_le
 #print axioms CancerLib.Trials.randomOrder_le_13_43
+
+-- How long a tumour can be held at a tolerable size
+#print axioms CancerLib.Resistance.TreatedCourse.duration_le
+#print axioms CancerLib.Resistance.isGreatest_duration
+#print axioms CancerLib.Resistance.exists_treatedCourse_iff
+#print axioms CancerLib.Resistance.TreatedCourse.holdTime_le
+#print axioms CancerLib.Resistance.TreatedCourse.duration_le_holdTime
+#print axioms CancerLib.Resistance.isLeast_duration
+#print axioms CancerLib.Resistance.holdTime_eq_add
+#print axioms CancerLib.Resistance.exists_longer_than_holding
+#print axioms CancerLib.Resistance.gompertz_longest
+#print axioms CancerLib.Resistance.gompertz_shortest
+#print axioms CancerLib.Resistance.gompertz_example
