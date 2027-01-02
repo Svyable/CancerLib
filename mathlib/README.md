@@ -21,11 +21,12 @@ the root library on purpose: the root library is core-only
 | `CancerLib.Trials.TwoStageWorstCase` | A finite natural-number check that bounds the error level of a two-stage trial for all unequal response chances with given stage averages. |
 | `CancerLib.Trials.TwoStageDesigns` | Three designs checked: the 5% level holds if each stage has the planned average, can fail if only the overall average is right, and holds again when stage one is a random group. See `docs/two-stage-unequal-chances.md`. |
 
-One bridge uses another library and stays outside the default build:
+Two bridges use another library and stay outside the default build:
 
 | Bridge | Content |
 | --- | --- |
 | `Bridges/GrowthScans.lean` | The best guaranteed growth rate and forecast from a series of scans, exactly; only the first and the last scan matter, and with any convex prior knowledge at most two scans do. Uses `WaveLib.Recovery.WeightedSum`. See `Bridges/GrowthScans.md`. |
+| `Bridges/BadScan.lean` | The same when up to k scans may show anything: with 2k + m + 1 scans the best growth rate error is exactly 2ε over the shortest time that m + 1 scans in a row take, and no weighted sum has a finite guarantee. Uses `WaveLib.Recovery.BadReadings`. See `Bridges/BadScan.md`. |
 
 Per-module provenance and certification records are in the root
 `MODULES.md`; proposed cross-library receipt edges are in the root
