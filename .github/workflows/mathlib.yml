@@ -46,11 +46,11 @@ jobs:
                   seen += 1
               elif "error" in line.lower():
                   bad.append(line.strip())
-          if seen != 20:
-              bad.append(f"expected 20 axiom reports, saw {seen}")
+          if seen != 33:
+              bad.append(f"expected 33 axiom reports, saw {seen}")
           if bad:
               print("AXIOM AUDIT FAILED:")
               print("\n".join(bad))
               sys.exit(1)
-          print("axiom audit clean: 20 declarations, standard axioms only")
+          print("axiom audit clean: 33 declarations, standard axioms only")
           EOF
