@@ -238,6 +238,26 @@ have to fail, axioms of every declaration on the standard three or
 fewer, and a replay from scratch. A statement about the model, not
 clinical evidence.
 
+### Bridges/DoubleReading
+
+Two readers measure each lesion and a third one only where they differ by
+more than `2ε`. With at most one mistake per lesion every reported
+diameter is within `2ε` and a mistake costs at most one more reading
+(`protocol_right`), and no adaptive plan with any finite guarantee needs
+fewer (`protocol_best`). For a guarantee below `2ε` every lesion needs
+three readings, even without a mistake (`three_readers_always`). With one
+mistake on the whole scan the exact counts for `m` lesions are `2m + 1`
+and `3m` (`isLeast_readings`, `isLeast_readings_tight`). A third reader
+who only picks the nearer of the first two can be off by `3ε`
+(`nearest_to_third_sharp`). It uses `WaveLib.Recovery.Repeat` and stays
+outside the default build. Credit and limits are in
+`mathlib/Bridges/DoubleReading.md`. Checked by
+`.github/workflows/double-reading.yml`: warnings as errors, three of the
+donor's theorems withdrawn and restored, twelve edited statements that
+have to fail, axioms of every declaration on the standard three or
+fewer, and a replay from scratch. A statement about the model, not
+clinical evidence.
+
 ### Measurement allocation and detection bounds — PROPOSED
 
 No Lean claimed. `mathlib/docs/measurement-allocation.md` specifies
