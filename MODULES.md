@@ -181,6 +181,28 @@ clean state with byte-identical axiom output; `lake build` exit 0 as
 above. Source SHA-256
 `607acf6f6d50fba94001e1db56df0bd4c9eda942b3693e15197a0b239438f080`.
 
+### CancerLib.Trials (UnequalChances, TwoStageWorstCase, TwoStageDesigns)
+
+Two-stage trials when patients have unequal response chances. For
+independent trials in any number of blocks and a score of the block
+counts, the extreme expected score for given block sums is reached
+with every chance in a block equal to 0, 1 or one common value
+(`exists_equal_inside`; Hoeffding 1956 is the one-block case).
+`meanScore_le_of_worstTwo` turns this into a finite check in natural
+numbers for two blocks. Applied to Simon's designs: stage averages at
+most `p₀` never raise the level above the equal-chances value
+(`meanScore_le_equal_9_17`, `meanScore_le_equal_10_29`,
+`meanScore_le_equal_13_43`, and `measureReal_callsActive_lt` for
+independent events in a probability space); an overall average of `p₀`
+alone lets `3/13 12/43` exceed 6.7% (`exists_drift_above`); a random
+stage one group brings it back to at most 5% (`randomOrder_le_13_43`).
+Native to CancerLib, with credit in
+`mathlib/docs/two-stage-unequal-chances.md`. Checked by
+`.github/workflows/two-stage-unequal.yml`: warnings as errors, nine
+edited statements that have to fail, axioms of every declaration on
+the standard three or fewer, and a replay from scratch. A statement
+about the model, not about any trial.
+
 ### Measurement allocation and detection bounds — PROPOSED
 
 No Lean claimed. `mathlib/docs/measurement-allocation.md` specifies

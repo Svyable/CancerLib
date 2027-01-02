@@ -35,3 +35,18 @@ no custom axioms.
 #print axioms CancerLib.Resistance.reachable_iff_mem_reachFinset
 #print axioms CancerLib.Resistance.toy_reactivate_is_bottleneck
 #print axioms CancerLib.Resistance.toy_gatekeeper_not_bottleneck
+
+-- Two-stage trials with unequal response chances
+#print axioms CancerLib.Trials.exists_equal_inside
+#print axioms CancerLib.Trials.exists_runMean_of_block
+#print axioms CancerLib.Trials.measureReal_successes
+#print axioms CancerLib.Trials.meanScore_le_of_worstTwo
+#print axioms CancerLib.Trials.meanScore_le_of_worstTwo_of_le
+#print axioms CancerLib.Trials.meanScore_le_equal
+#print axioms CancerLib.Trials.meanScore_le_equal_9_17
+#print axioms CancerLib.Trials.meanScore_le_equal_10_29
+#print axioms CancerLib.Trials.meanScore_le_equal_13_43
+#print axioms CancerLib.Trials.measureReal_callsActive_lt
+#print axioms CancerLib.Trials.exists_drift_above
+#print axioms CancerLib.Trials.randomOrder_le
+#print axioms CancerLib.Trials.randomOrder_le_13_43

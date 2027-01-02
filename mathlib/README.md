@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # CancerLib — Mathlib tier (founding seed modules)
 
-This subpackage holds the three founding seed modules of CancerLib at
+This subpackage holds the three founding seed modules of CancerLib and
+the `Trials` modules at
 the estate Mathlib pin (Lean v4.36.0 / Mathlib
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) — the pin the root library
 reserves in its module registry. It is a separate Lake package from
@@ -16,6 +17,9 @@ the root library on purpose: the root library is core-only
 | `CancerLib.Recovery.MinimaxRecovery` | Sharp minimax error for recovery under gain uncertainty and bounded noise; the worst ambiguity gap is attained at the maximum (scalar reduction); midpoint estimator attains the bound; panel corollary. General core of Sven's FormalChem PR #5/#9 results (Dec 31, 2026). |
 | `CancerLib.Identification.TwoMeasurement` | One linear measurement of two unknowns determines only one combination (fiber = a line; explicit non-identifiability family); two independent measurements determine both (Cramer). Abstract core of the certified CHEM-025 / CHEM-041 leaves. |
 | `CancerLib.Resistance.TransitionSystem` | Finite resistance transition systems; the bottleneck theorem (blocking a bottleneck blocks all escape) and its converse; decidable reachability and bottleneck check; a worked five-state example (illustrative, not data). Native to CancerLib. |
+| `CancerLib.Trials.UnequalChances` | Independent trials in blocks with unequal chances: for given block sums, the worst case of any score of the success counts uses only `0`, `1` and one common chance per block (Hoeffding 1956 for one block). |
+| `CancerLib.Trials.TwoStageWorstCase` | A finite natural-number check that bounds the error level of a two-stage trial for all unequal response chances with given stage averages. |
+| `CancerLib.Trials.TwoStageDesigns` | Three designs checked: the 5% level holds if each stage has the planned average, can fail if only the overall average is right, and holds again when stage one is a random group. See `docs/two-stage-unequal-chances.md`. |
 
 Per-module provenance and certification records are in the root
 `MODULES.md`; proposed cross-library receipt edges are in the root
