@@ -44,6 +44,7 @@ reserves — holding the founding seed modules and the `Trials` modules:
 | `mathlib/Bridges/GrowthScans.lean` | Best guaranteed growth rate and forecast from a few tumour volume scans with bounded error, and when a growing tumour can look stable. | Uses WaveLib's measurement theorem; `mathlib/Bridges/GrowthScans.md`. |
 | `mathlib/Bridges/BadScan.lean` | The same when some of the scans may be badly wrong and nothing says which: one such scan costs two visits, and no fitted line has a finite guarantee. | Uses WaveLib's theorem on bad readings; `mathlib/Bridges/BadScan.md`. |
 | `mathlib/Bridges/DoubleReading.lean` | Two readers per lesion and a third only where they disagree: what this guarantees, that no other way of reading needs fewer readings, and when three readings are needed for every lesion. | Uses WaveLib's theorem on repeated readings; `mathlib/Bridges/DoubleReading.md`. |
+| `mathlib/Bridges/FilmDose.lean` | Where calibration strips have to go so that a film can check one planned dose, how many are enough, and how many more it takes to measure any dose. | Uses WaveLib's theorem on calibrating an instrument with an unknown curve; `mathlib/Bridges/FilmDose.md`. |
 
 Build and certification for this tier: `mathlib/README.md`. Its
 records are appended in `MODULES.md`; its proposed receipt edges are

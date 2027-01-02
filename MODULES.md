@@ -258,6 +258,24 @@ have to fail, axioms of every declaration on the standard three or
 fewer, and a replay from scratch. A statement about the model, not
 clinical evidence.
 
+### Bridges/FilmDose
+
+Film is calibrated with strips of known dose, although its curve is not
+straight and only its steepness is bounded. A check that passes every
+dose within `a` of the plan and fails every dose beyond `b` exists if and
+only if each of the two doses halfway between has more than `2k` strips
+near it, where `k` strips may be spoiled (`exists_check_iff`). So the
+fewest strips are `2k + 1` or `2(2k + 1)` (`isLeast_strips_at_plan`,
+`isLeast_strips_at_edges`), and with the example's numbers two do what
+takes 24 for a measurement of any dose. It uses
+`WaveLib.Recovery.Calibration` and stays outside the default build.
+Credit and limits are in `mathlib/Bridges/FilmDose.md`. Checked by
+`.github/workflows/film-dose.yml`: warnings as errors, four of the
+donor's theorems withdrawn and restored, eleven edited statements that
+have to fail, axioms of every declaration on the standard three or
+fewer, and a replay from scratch. A statement about the model, not
+clinical evidence.
+
 ### Measurement allocation and detection bounds — PROPOSED
 
 No Lean claimed. `mathlib/docs/measurement-allocation.md` specifies
