@@ -43,6 +43,7 @@ reserves — holding the founding seed modules and the `Trials` modules:
 | `CancerLib.Trials.*` (three modules) | Error level of a two-stage trial when patients have unequal response chances: which averages keep it at 5% and which do not. | Hoeffding 1956; Simon 1989; `mathlib/docs/two-stage-unequal-chances.md`. |
 | `mathlib/Bridges/GrowthScans.lean` | Best guaranteed growth rate and forecast from a few tumour volume scans with bounded error, and when a growing tumour can look stable. | Uses WaveLib's measurement theorem; `mathlib/Bridges/GrowthScans.md`. |
 | `mathlib/Bridges/BadScan.lean` | The same when some of the scans may be badly wrong and nothing says which: one such scan costs two visits, and no fitted line has a finite guarantee. | Uses WaveLib's theorem on bad readings; `mathlib/Bridges/BadScan.md`. |
+| `mathlib/Bridges/DoubleReading.lean` | Two readers per lesion and a third only where they disagree: what this guarantees, that no other way of reading needs fewer readings, and when three readings are needed for every lesion. | Uses WaveLib's theorem on repeated readings; `mathlib/Bridges/DoubleReading.md`. |
 
 Build and certification for this tier: `mathlib/README.md`. Its
 records are appended in `MODULES.md`; its proposed receipt edges are
