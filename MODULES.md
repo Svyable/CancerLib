@@ -220,6 +220,24 @@ fail, axioms of every declaration on the standard three or fewer, and
 a replay from scratch. A statement about the model, not clinical
 evidence.
 
+### Bridges/BadScan
+
+Growth from scans when up to `k` of them may be badly wrong and nothing
+says which. With `2k + m + 1` scans the best guaranteed error of the
+growth rate is exactly `2ε/L`, with `L` the shortest time that `m + 1`
+scans in a row take (`isLeast_growthError`), so for evenly spaced scans
+one bad scan costs two visits (`isLeast_growthError_evenly`). With
+`2k + 1` scans or fewer there is no guarantee (`no_bound_of_few`), and
+with a single possibly bad scan no weighted sum of the scans has a
+finite one (`no_weighted_sum`). It uses `WaveLib.Recovery.BadReadings`
+and `Bridges/GrowthScans`, and stays outside the default build. Credit
+and limits are in `mathlib/Bridges/BadScan.md`. Checked by
+`.github/workflows/bad-scan.yml`: warnings as errors, two of the
+donor's theorems withdrawn and restored, nine edited statements that
+have to fail, axioms of every declaration on the standard three or
+fewer, and a replay from scratch. A statement about the model, not
+clinical evidence.
+
 ### Measurement allocation and detection bounds — PROPOSED
 
 No Lean claimed. `mathlib/docs/measurement-allocation.md` specifies
