@@ -203,6 +203,23 @@ edited statements that have to fail, axioms of every declaration on
 the standard three or fewer, and a replay from scratch. A statement
 about the model, not about any trial.
 
+### Bridges/GrowthScans
+
+What a series of scans can guarantee about growth, for volumes known
+within a factor. The best guaranteed error of the growth rate is
+exactly `2ε/T`, with `T` the time from the first to the last scan
+(`isLeast_growthError`), and there is a matching exact forecast error
+(`isLeast_forecastError`). With any convex prior knowledge, a weighted
+sum of at most two scans is as good as any use of all of them
+(`exists_two_scans`). It uses `WaveLib.Recovery.WeightedSum`, so it
+stays outside the default build and adds no dependency. Credit and
+limits are in `mathlib/Bridges/GrowthScans.md`. Checked by
+`.github/workflows/growth-scans.yml`: warnings as errors, the donor's
+theorems withdrawn and restored, ten edited statements that have to
+fail, axioms of every declaration on the standard three or fewer, and
+a replay from scratch. A statement about the model, not clinical
+evidence.
+
 ### Measurement allocation and detection bounds — PROPOSED
 
 No Lean claimed. `mathlib/docs/measurement-allocation.md` specifies
