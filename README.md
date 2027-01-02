@@ -33,13 +33,15 @@ explicit enumeration controls). See `MODULES.md` for their records.
 **Mathlib tier (`mathlib/`).** A separate Lake package at the estate
 Mathlib pin (Lean v4.36.0 / Mathlib
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) — the pin the root library
-reserves — holding the founding seed modules and the `Trials` modules:
+reserves — holding the founding seed modules, `Resistance.Containment` and the
+`Trials` modules:
 
 | Module | Content | Provenance |
 | --- | --- | --- |
 | `CancerLib.Recovery.MinimaxRecovery` | Sharp minimax recovery under gain uncertainty and bounded noise; scalar reduction at the maximum; panel corollary. | General core of Sven's FormalChem PR #5/#9 (Dec 31, 2026). |
 | `CancerLib.Identification.TwoMeasurement` | One measurement determines one combination (fiber = a line); two independent measurements identify both (Cramer). | Abstract core of certified leaves CHEM-025 / CHEM-041. |
 | `CancerLib.Resistance.TransitionSystem` | Bottleneck theorem for finite resistance transition systems; decidable reachability and bottleneck check; worked five-state example. | Native to CancerLib. |
+| `CancerLib.Resistance.Containment` | How long a tumour can be held at a tolerable size before resistant cells fill it: the longest and the shortest time over all treatments, exactly, and the two times for Gompertz growth. | Viossat and Noble 2021; Alvarez and Viossat 2024; `mathlib/docs/tumour-containment.md`. |
 | `CancerLib.Trials.*` (three modules) | Error level of a two-stage trial when patients have unequal response chances: which averages keep it at 5% and which do not. | Hoeffding 1956; Simon 1989; `mathlib/docs/two-stage-unequal-chances.md`. |
 | `mathlib/Bridges/GrowthScans.lean` | Best guaranteed growth rate and forecast from a few tumour volume scans with bounded error, and when a growing tumour can look stable. | Uses WaveLib's measurement theorem; `mathlib/Bridges/GrowthScans.md`. |
 | `mathlib/Bridges/BadScan.lean` | The same when some of the scans may be badly wrong and nothing says which: one such scan costs two visits, and no fitted line has a finite guarantee. | Uses WaveLib's theorem on bad readings; `mathlib/Bridges/BadScan.md`. |

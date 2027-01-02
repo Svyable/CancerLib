@@ -181,6 +181,27 @@ clean state with byte-identical axiom output; `lake build` exit 0 as
 above. Source SHA-256
 `607acf6f6d50fba94001e1db56df0bd4c9eda942b3693e15197a0b239438f080`.
 
+### CancerLib.Resistance.Containment
+
+How long a tumour can be held at a tolerable size `K` when some of its
+cells are resistant and all cells compete for room. Resistant cells
+grow at a rate `g` of the total size, and treatment chooses that size.
+If `g` falls with size, no treatment lasts longer than
+`log (K / R₀) / g K`, and holding at `K` reaches it
+(`isGreatest_duration`). If the size never falls below `L`, the
+shortest time is an explicit integral (`isLeast_duration`), and killing
+every cell that can be killed at once lasts no longer than that
+(`TreatedCourse.duration_le_holdTime`). For Gompertz growth the two
+times are `x / ρ` and `log (1 + x) / ρ` (`gompertz_longest`,
+`gompertz_shortest`). If crowding speeds the resistant cells up,
+holding is not best (`exists_longer_than_holding`). A formal proof of a
+version of a theorem of Viossat and Noble (2021); credit and limits are
+in `mathlib/docs/tumour-containment.md`. Checked by
+`.github/workflows/tumour-containment.yml`: warnings as errors, ten
+edited statements that have to fail, axioms of every declaration on
+the standard three or fewer, and a replay from scratch. A statement
+about the model, not medical advice.
+
 ### CancerLib.Trials (UnequalChances, TwoStageWorstCase, TwoStageDesigns)
 
 Two-stage trials when patients have unequal response chances. For
